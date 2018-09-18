@@ -144,7 +144,8 @@ none
 - only one pattern of JSF implementation is addressed. Other patterns just need you to adapt the SQL query where clauses, the rest of the extension remains unchanged.
 - Blackbox file is generated in **C:\ProgramData\CAST\CAST\8.2\blackboxes folder**, which is valid for all applications running on the server. Generation in a custom extension blackbox, would be preferable (KO for now, see Jira SCRAIP-32754 and SCRAIP-32755).     
 - limited testing / exposition to miscellaneous JSF patterns.    
-- Implement a statistic check at after_snapshot extension point : identify the flaws found thanks to alternate input, versus the flaws found thanks to rest of input definition (predefined methods and on-the-fly blackboxing). This is a matter to check in dss_metric_results (TBC) which violations start with any of the generated input methods.    
+- Implement a statistic check at after_snapshot extension point : identify the flaws found thanks to alternate input, versus the flaws found thanks to rest of input definition (predefined methods and on-the-fly blackboxing). This is a matter to check in dss_metric_results (TBC) which violations start with any of the generated input methods.  
+- Detect AIP version and generate BB file in corresponding folder. (as of v2.1.2, it is coded for AIP 8.2...installed on  a specific folder).  
 
 <a name="ReleaseNotes"></a>
 ## Release Notes
@@ -155,6 +156,11 @@ none
 *  Target folder / filename for generated blackbox.xml file to be adapted
 
 ## Version 2.1.1 Release Notes
-* Some future enhancement
+* Specific for initial application.
+* First working release
 
+## Version 2.1.2 Release Notes
+* Escape of XML forbidden characters. They are sometimes present in generic parameter type
 
+## Version 2.2.0 Release Notes
+* Future version
