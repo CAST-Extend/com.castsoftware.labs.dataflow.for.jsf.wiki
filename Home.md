@@ -150,8 +150,9 @@ none
 ## Release Notes
 
 ## Version 2.1.0 Release Notes
-* Initial release - unpublished
+* Initial release
 * SQL to be be adapted - not ready to be used OoTB
+*  Target folder / filename for generated blackbox.xml file to be adapted
 
 ## Version 2.1.1 Release Notes
 * Some future enhancement
