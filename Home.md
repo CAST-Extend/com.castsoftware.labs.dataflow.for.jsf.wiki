@@ -160,7 +160,16 @@ none
 * First working release
 
 ## Version 2.1.2 Release Notes
-* Escape of XML forbidden characters. They are sometimes present in generic parameter type
+* Escape of XML forbidden characters. They are sometimes present in generic parameter type.
+* Test seems KO... ?
+
+## Version 2.1.3 Release Notes
+* Escape of XML forbidden characters.
+* Test KO
+
+## Version 2.1.4 Release Notes
+* Escape of XML forbidden characters **fixed**.
+* Still hard-coded path for blackbox file folder.
 
 ## Version 2.2.0 Release Notes
-* Future version
+* Future version (TBD: dynamic blackbox file folder)
