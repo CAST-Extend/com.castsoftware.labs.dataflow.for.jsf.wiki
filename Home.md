@@ -94,24 +94,25 @@ Typical successful log snippet as follow:
  2018-06-22 00:15:47,388 	INFO	MODULMSG ; Body	Done running plugin com.castsoftware.labs.dataflow.for.apache.struts.    
 
 
-Typical log with no method defined as input:   
- 2018-06-22 13:21:55,200 	INFO	MODULMSG ; Body	Running plugin com.castsoftware.labs.dataflow.for.apache.struts...    
+Typical log with **no method defined as input**:   
+
+ 2018-06-22 13:21:55,200 	INFO	MODULMSG ; Body	Running plugin com.castsoftware.labs.dataflow.for.jsf...    
  2018-06-22 13:21:55,201 	INFO	MODULMSG ; Body	CAST BLACKBOX BUILDER 1.0 (Jun 2018)    
  2018-06-22 13:21:55,320 	INFO	MODULMSG ; Body    	********************************************************************************    
- 2018-06-22 13:21:55,320 	INFO	MODULMSG ; Body	Final summary : generated input blackboxes for 0 methods of 0 classes.    
+ 2018-06-22 13:21:55,320 	INFO	MODULMSG ; Body	**Final summary : generated input blackboxes for 0 methods of 0 classes.**    
  2018-06-22 13:21:55,320 	INFO	MODULMSG ; Body    	 ********************************************************************************    
 ...     
- 2018-06-22 13:21:55,361 	INFO	MODULMSG ; Body	Done running plugin     com.castsoftware.labs.dataflow.for.apache.struts.    
+ 2018-06-22 13:21:55,361 	INFO	MODULMSG ; Body	Done running plugin     com.castsoftware.labs.dataflow.for.jsf.    
 
-This is a problem, the application architecture need to be reviewed and the SQL query adapted to fetch some rows.    
+**This is a problem**, the application architecture need to be reviewed and the SQL query adapted to fetch some rows.    
 
 <a name="Customization"></a>
 ## Customization of the SQL query
 
 Depending on your JSF appplication, different pattern may be used.    
-If the default configuration does not define any alternate input method, it is necessary to find alternate SQL query.    
-Then, to take it into account, just duplicate it **sql_queries_for_jsf_alternate_input** module.     
-The active SQL query is the one returned by **get_input_method_mangling_query4() function.**
+When the extension's default configuration does not define any alternate input method, it is necessary to find another SQL query.    
+Then, to take it into account, just edit **sql_queries_for_jsf_alternate_input.py** module.
+Use pgAdmin first to ensure the SQL request return rows.    
 
 <a name="expect"></a>
 # What results can you expect?
@@ -123,7 +124,7 @@ Flaw search will be enabled for JEE applications using JSF as presentation layer
 Without alternate input definition, the search (starting from resource access) cannot reach a caller of a input method, and thus the scope of Dataflow quality rules will be zero or limited to other input patterns.   
 
 Defining alternate input definition with this extension, will allow the Dataflow engine reach input methods.
-The total is "The number of methods calling user input methods". It will be populated thanks to this extension, provided the SQL query return rows.     
+The total for the 8 or 11 quality rules compute by Dataflow is "The number of methods calling user input methods". It will be populated thanks to this extension, provided the SQL query return rows.     
 
 <a name="rules"></a>
 ## List of quality rules
@@ -142,10 +143,10 @@ none
 - Provided SQL query does not filter on application id : to be used on triplet with a single application    
 **- Support JSF 2.x only**    
 - only one pattern of JSF implementation is addressed. Other patterns just need you to adapt the SQL query where clauses, the rest of the extension remains unchanged.
-- Blackbox file is generated in **C:\ProgramData\CAST\CAST\8.2\blackboxes folder**, which is valid for all applications running on the server. Generation in a custom extension blackbox, would be preferable (KO for now, see Jira SCRAIP-32754 and SCRAIP-32755).     
+- Blackbox file is generated in **E:\Program Files\CAST\CAST\8.2\blackboxes folder**, which is valid for all applications running on the server. Generation in a custom extension blackbox, would be preferable (KO for now, see Jira SCRAIP-32754 and SCRAIP-32755).     
 - limited testing / exposition to miscellaneous JSF patterns.    
 - Implement a statistic check at after_snapshot extension point : identify the flaws found thanks to alternate input, versus the flaws found thanks to rest of input definition (predefined methods and on-the-fly blackboxing). This is a matter to check in dss_metric_results (TBC) which violations start with any of the generated input methods.  
-- Detect AIP version and generate BB file in corresponding folder. (as of v2.1.2, it is coded for AIP 8.2...installed on  a specific folder).  
+- Detect AIP version and generate BB file in corresponding folder. (as of v2.1.2, it is coded for AIP 8.2...installed on  a specific folder on E: drive).  
 
 <a name="ReleaseNotes"></a>
 ## Release Notes
