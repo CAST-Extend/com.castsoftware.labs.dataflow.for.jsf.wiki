@@ -172,5 +172,9 @@ none
 * Escape of XML forbidden characters **fixed**.
 * Still hard-coded path for blackbox file folder.
 
+## Version 2.1.5 Release Notes
+* Exception management for FileNotFoundError
+* Path for blackbox file folder, depending on the CAIP version
+
 ## Version 2.2.0 Release Notes
 * Future version (TBD: dynamic blackbox file folder)
