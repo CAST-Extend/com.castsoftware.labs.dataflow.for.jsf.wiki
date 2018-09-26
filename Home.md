@@ -172,9 +172,9 @@ none
 * Escape of XML forbidden characters **fixed**.
 * Still hard-coded path for blackbox file folder.
 
-## Version 2.1.5 Release Notes
+## Version 2.1.6 Release Notes
 * Exception management for FileNotFoundError
-* Path for blackbox file folder, depending on the CAIP version
+* Path for blackbox file folder: for 8.3.5+ blackbox is generated in subfolder of ByteCode folder.
 
 ## Version 2.2.0 Release Notes
-* Future version (TBD: dynamic blackbox file folder)
+* Future version
