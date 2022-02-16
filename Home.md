@@ -176,5 +176,8 @@ none
 * Exception management for FileNotFoundError
 * Path for blackbox file folder: for 8.3.5+ blackbox is generated in subfolder of ByteCode folder.
 
+## Version 2.1.7 Release Notes
+* Upgrade of API level to 1.6.13   
+
 ## Version 2.2.0 Release Notes
 * Future version
